@@ -88,6 +88,45 @@
             margin-bottom: 18px;
         }
 
+
+        /* 即時時鐘 */
+        .clock-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+        .clock-card {
+            background: rgba(10, 20, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 10px 18px;
+            min-width: 128px;
+            text-align: center;
+        }
+        .clock-city {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--gold-accent);
+            margin-bottom: 2px;
+        }
+        .clock-time {
+            font-family: 'Cinzel', serif;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 1px;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.2;
+        }
+        .clock-date {
+            font-size: 0.75rem;
+            color: var(--aurora-cyan);
+            letter-spacing: 1px;
+        }
+
         .badge-container {
             display: flex;
             gap: 10px;
@@ -346,6 +385,24 @@
                 <span class="badge">🚢 盛世公主號 Majestic Princess</span>
                 <span class="badge">✈️ 華航 CI81 / CI82 直飛</span>
             </div>
+            <div class="clock-row" aria-label="即時時間">
+                <div class="clock-card">
+                    <div class="clock-city">🇹🇼 台灣</div>
+                    <div class="clock-time" id="clock-taipei">--:--:--</div>
+                    <div class="clock-date" id="date-taipei"></div>
+                </div>
+                <div class="clock-card">
+                    <div class="clock-city">💂 倫敦</div>
+                    <div class="clock-time" id="clock-london">--:--:--</div>
+                    <div class="clock-date" id="date-london"></div>
+                </div>
+                <div class="clock-card">
+                    <div class="clock-city">🌌 挪威</div>
+                    <div class="clock-time" id="clock-oslo">--:--:--</div>
+                    <div class="clock-date" id="date-oslo"></div>
+                </div>
+            </div>
+
         </div>
     </header>
 
@@ -669,11 +726,6 @@
                             <div class="event-title">老城橋 (Old Town Bridge)</div>
                             <div class="event-desc">於幸運之門橋上拍攝運河旁排開的彩色木屋。</div>
                         </div>
-                        <div class="timeline-item">
-                            <div class="time-range">16:00 - 18:00</div>
-                            <div class="event-title">領取跨越北極圈證書</div>
-                            <div class="event-desc">至 Guest Services 領取專屬北極圈證書。</div>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -693,6 +745,11 @@
                 </div>
                 <div class="day-content">
                     <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="time-range">全天留意</div>
+                            <div class="event-title">跨越北極圈 66°33′N</div>
+                            <div class="event-desc">船走外海航線，不會近距離經過 Vikingen 島的球型標示。留意 Patter 預告的跨越時間、船上廣播和電視航行地圖緯度，跨線時去甲板拍照；Princess 通常會發 Arctic Circle Crossing 證書，記得留好。</div>
+                        </div>
                         <div class="timeline-item">
                             <div class="time-range">10:00 - 14:00</div>
                             <div class="event-title">海上休養與美容 SPA</div>
@@ -723,14 +780,24 @@
                 <div class="day-content">
                     <div class="timeline">
                         <div class="timeline-item">
-                            <div class="time-range">09:00 - 11:30</div>
-                            <div class="event-title">下船搭車前往市中心</div>
-                            <div class="event-desc">Breivika Kai 21 碼頭搭乘計程車（約10分鐘）。</div>
+                            <div class="time-range">09:00 - 10:00</div>
+                            <div class="event-title">抵達 Breivika 工業港，下船進市區</div>
+                            <div class="event-desc">09:00 到港，約 09:30 下船。船停 Breivika（離市中心約 4 公里，不能步行），搭公車 42 號、郵輪接駁車或計程車進市區，約 10:00 抵達。</div>
                         </div>
                         <div class="timeline-item">
-                            <div class="time-range">12:00 - 13:30</div>
-                            <div class="event-title">市區散步與輕食</div>
-                            <div class="event-desc">市中心散步，簡單午餐後前往集合點。</div>
+                            <div class="time-range">10:00 - 11:00</div>
+                            <div class="event-title">市區閒晃</div>
+                            <div class="event-desc">主街 Storgata 散步、港口邊走走。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time-range">11:00 - 11:45</div>
+                            <div class="event-title">Dragøy 海鮮午餐</div>
+                            <div class="event-desc">Stortorget 1，Kystens Mathus 內。不接受訂位，先佔位再到櫃檯點餐。招牌魚湯、fish &amp; chips、鮮蝦。11:00 去避開午餐人潮。</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="time-range">12:45</div>
+                            <div class="event-title">前往馴鹿團集合點</div>
+                            <div class="event-desc">預留時間抵達集合點。</div>
                         </div>
                         <div class="timeline-item">
                             <div class="time-range">13:00 - 17:00</div>
@@ -739,8 +806,8 @@
                         </div>
                         <div class="timeline-item">
                             <div class="time-range">18:00 - 00:00</div>
-                            <div class="event-title">中文極光追尋專車團(option)</div>
-                            <div class="event-desc">跟隨華語導覽深入野外追尋極光跳躍。</div>
+                            <div class="event-title">中文極光攝影之旅（已預訂）</div>
+                            <div class="event-desc">集合點 Circle K，Fr. Nansens Plass。含冬季保暖衣、營火烤香腸、熱泡麵、專業攝影；沒看到極光可選下次半價或退 50%。17:00 馴鹿團結束後在市區休息簡單吃，不回船。約 24:00 結束，搭計程車回 Breivika 港口上船。3/6 下午 16:00 確認雲層與 KP，決定是否取消（3/8 18:00 前免費取消）。</div>
                         </div>
                     </div>
                 </div>
@@ -762,19 +829,19 @@
                 <div class="day-content">
                     <div class="timeline">
                         <div class="timeline-item">
-                            <div class="time-range">09:30 - 12:30</div>
-                            <div class="event-title">Dragøy 海鮮午餐 & 極地博物館</div>
-                            <div class="event-desc">享用當地新鮮海鮮，參觀極地博物館與北極大教堂。</div>
+                            <div class="time-range">10:00 - 12:30</div>
+                            <div class="event-title">北極大教堂拍照 & Fjellheisen 纜車</div>
+                            <div class="event-desc">睡飽後下船進市區。搭公車 26 號先到北極大教堂拍照（外觀免費，入內參觀約 NOK 80），再繼續搭到纜車站，搭 Fjellheisen 纜車上山看峽灣全景，山頂咖啡廳坐一下。</div>
                         </div>
                         <div class="timeline-item">
-                            <div class="time-range">13:00 - 15:00</div>
-                            <div class="event-title">Fjellheisen 纜車 & Risø 咖啡</div>
-                            <div class="event-desc">登頂俯瞰特羅姆瑟，再到 Risø 喝咖啡吃肉桂捲。</div>
+                            <div class="time-range">13:00 - 16:00</div>
+                            <div class="event-title">市區慢慢逛 & Risø 咖啡</div>
+                            <div class="event-desc">回市區逛街、補買紀念品，到 Risø 喝咖啡吃肉桂捲。</div>
                         </div>
                         <div class="timeline-item">
-                            <div class="time-range">15:30 - 17:00</div>
+                            <div class="time-range">16:30 - 17:00</div>
                             <div class="event-title">返港登船</div>
-                            <div class="event-desc">預留緩衝時間，準備 18:00 開船。</div>
+                            <div class="event-desc">16:30 搭車回 Breivika 港口，17:00 前上船，18:00 離港。</div>
                         </div>
                     </div>
                 </div>
@@ -1042,6 +1109,33 @@
             const accordionItem = headerElement.parentElement;
             accordionItem.classList.toggle('active');
         }
+    </script>
+
+    <!-- 即時時鐘：台灣 / 倫敦 / 挪威，自動處理夏令時間 -->
+    <script>
+        (function () {
+            var zones = [
+                { time: 'clock-taipei', date: 'date-taipei', tz: 'Asia/Taipei' },
+                { time: 'clock-london', date: 'date-london', tz: 'Europe/London' },
+                { time: 'clock-oslo', date: 'date-oslo', tz: 'Europe/Oslo' }
+            ];
+            function tick() {
+                var now = new Date();
+                zones.forEach(function (z) {
+                    var t = new Intl.DateTimeFormat('zh-TW', {
+                        timeZone: z.tz, hour12: false,
+                        hour: '2-digit', minute: '2-digit', second: '2-digit'
+                    }).format(now);
+                    var d = new Intl.DateTimeFormat('zh-TW', {
+                        timeZone: z.tz, month: 'numeric', day: 'numeric', weekday: 'short'
+                    }).format(now);
+                    document.getElementById(z.time).textContent = t;
+                    document.getElementById(z.date).textContent = d;
+                });
+            }
+            tick();
+            setInterval(tick, 1000);
+        })();
     </script>
 </body>
 </html>
